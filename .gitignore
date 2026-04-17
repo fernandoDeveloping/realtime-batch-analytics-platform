@@ -1,0 +1,51 @@
+# === Entorno de Desarrollo (Python) ===
+venv/
+.venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# === Datos del Proyecto (Data Lake / DBs) ===
+# Ignoramos los datos crudos y procesados para no inflar el repo
+# Pero mantenemos la estructura de carpetas si lo deseas
+data_lake/raw/*.csv
+data_lake/clean/*.csv
+data_lake/gold/*.csv
+Historia/*.csv
+Historia/*.zip
+# Si quieres que git ignore todo el contenido pero mantenga las carpetas:
+!data_lake/raw/.gitkeep
+!data_lake/clean/.gitkeep
+!data_lake/gold/.gitkeep
+
+# === Docker & Logs ===
+.docker/
+logs/
+*.log
+docker-compose.override.yml
+
+# === Bases de Datos / Persistencia Local ===
+# Ignoramos las carpetas de volúmenes de Docker para evitar subir gigas de datos
+postgres_data/
+mongo_data/
+elastic_data/
+kafka_data/
+
+# === Spark & Hadoop ===
+.spark_staging/
+metastore_db/
+derby.log
+checkpoint/
+
+# === Herramientas de Análisis (KNIME) ===
+# Si guardas el workspace de KNIME en la misma carpeta
+knime-workspace/
+.knime/
+
+# === OS & IDEs ===
+.DS_Store
+.vscode/
+.idea/
+*.swp
